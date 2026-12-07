@@ -130,7 +130,7 @@ En nov-2026 eligió "Grafito" entre tres bocetos. El 6-dic-2026 pidió algo "má
 - Las fechas llevan año cuando no son del año actual.
 
 ## Estado (al 6-dic-2026)
-- Lo último publicado es el rediseño "Grafito Brasa" (6-dic-2026), en Firebase y GitHub. No queda nada sin publicar ni sin guardar en git.
+- Lo último publicado son las fotos nuevas de ejercicios hechas en Google Flow (`ex2/`, 7-dic-2026, commit d7978be), en Firebase y GitHub. Antes, el rediseño "Grafito Brasa" (6-dic-2026). No queda nada sin publicar ni sin guardar en git.
 - Hay una app hermana para sus distribuidores, **Mi Plan**, en `~/mi-plan`. Es independiente: un cambio aquí **no** va allá si el usuario no lo pide.
 
 ## Pendiente
