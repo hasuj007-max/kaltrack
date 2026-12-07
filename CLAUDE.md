@@ -93,6 +93,17 @@ El usuario lo eligió entre tres propuestas para que la app se vea "más pro y e
 - `LIB` = [nombre, grupo, equipo, foto, bwf]. Un ejercicio nuevo lleva su foto en `ex/` y en `EX_IMGS` de `sw.js`.
   - En free-exercise-db la foto 0 no siempre es el inicio: revísalas y voltéalas si hace falta.
   - Las fotos se guardan 7 días en caché (`max-age=604800`). Para cambiar la foto de un ejercicio usa un archivo con **otro nombre**: si reemplazas el mismo archivo, el teléfono sigue mostrando la vieja.
+- **Cómo agregar un ejercicio.** El usuario manda fotos de las máquinas de su gym (Planet Fitness, marca Matrix) o capturas de TikTok y Google.
+  1. Revisa si ya existe: `grep -n "'Hombro'" index.html` (o el grupo que sea). Ya pasó que el ejercicio estaba y él no lo había visto.
+  2. Busca la foto en free-exercise-db. La lista está en `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json` (filtra por `equipment` y `primaryMuscles`) y las fotos en `…/main/exercises/<id>/0.jpg` y `1.jpg`. Míralas antes de elegir.
+  3. Redúcelas a 360×240 con Pillow (JPEG calidad 85) y guárdalas como `ex/<id>-0.jpg` y `-1.jpg`.
+  4. Pon la línea en `LIB`, debajo de su pariente, y las dos fotos en `EX_IMGS` de `sw.js`, en orden alfabético.
+  5. Usa nombres de 31 caracteres o menos, o no caben en la hoja de registrar.
+  6. Prueba con `openExInfo('<nombre>')` en el preview. Si hay pantalla de bienvenida, ocúltala con `#onboard{display:none}`.
+- **Nombres que confunden:**
+  - "Prensa de pierna" usa la foto de la prensa horizontal de placas (`Lying_Machine_Squat`). El usuario la cambió en nov-2026 y se dejó el nombre para no perder su historial: los registros se ligan por nombre.
+  - "Remo en máquina" es el remo alto, que jala desde arriba (`Leverage_High_Row`).
+  - "Remo sentado en máquina" es el remo de frente con apoyo de pecho (`Leverage_Iso_Row`).
 - **Biblioteca** (nov-2026, a pedido del usuario): solo se ven las 8 categorías (`LGROUPS`) con su número de ejercicios. Al tocar una se abren sus fotos, una categoría a la vez (`libOpen`), y la categoría sube a la vista. Se quitaron los filtros de grupo y de equipo: con los 62 ejercicios a la vista la pantalla medía ~14 pantallas.
 
 ## Comportamientos que ya se corrigieron (no los rompas)
@@ -112,5 +123,10 @@ El usuario lo eligió entre tres propuestas para que la app se vea "más pro y e
 - Peso: la línea de tendencia es una regresión local de 21 días (`weightTrend`) y el ritmo es una regresión de 4 semanas (`weightPace`).
 - Las fechas llevan año cuando no son del año actual.
 
+## Estado (al 6-dic-2026)
+- Lo último publicado es `d8978af` (22-nov-2026, biblioteca por categorías), en Firebase y GitHub. No queda nada sin publicar ni sin guardar en git.
+- Hay una app hermana para sus distribuidores, **Mi Plan**, en `~/mi-plan`. Es independiente: un cambio aquí **no** va allá si el usuario no lo pide.
+
 ## Pendiente
 - Registro de agua.
+- Se le ofreció agrupar también **"Tus ejercicios"** (las tarjetas con su 1RM) por categoría, igual que la biblioteca. Todavía no contesta.
