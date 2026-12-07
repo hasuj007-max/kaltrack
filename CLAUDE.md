@@ -128,8 +128,7 @@ En nov-2026 eligió "Grafito" entre tres bocetos. El 6-dic-2026 pidió algo "má
 - Las fechas llevan año cuando no son del año actual.
 
 ## Estado (al 6-dic-2026)
-- Lo último publicado es `d8978af` (22-nov-2026, biblioteca por categorías), en Firebase y GitHub.
-- **Sin publicar ni guardar en git:** el estilo "Grafito Brasa" (6-dic-2026), probado en el preview con la simulación de 3 años y con un usuario nuevo. Falta que el usuario lo vea y diga "publícalo".
+- Lo último publicado es el rediseño "Grafito Brasa" (6-dic-2026), en Firebase y GitHub. No queda nada sin publicar ni sin guardar en git.
 - Hay una app hermana para sus distribuidores, **Mi Plan**, en `~/mi-plan`. Es independiente: un cambio aquí **no** va allá si el usuario no lo pide.
 
 ## Pendiente
