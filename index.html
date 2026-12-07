@@ -13,13 +13,13 @@
 <meta name="apple-mobile-web-app-title" content="KalTrack">
 <title>KalTrack — Contador de calorías</title>
 <style>
-/* Estilo "Grafito": superficies neutras y un solo acento (lima) para la acción principal y el progreso.
-   Lo seleccionado va en claro o gris, nunca en lima. Sin brillos ni degradados. */
+/* Estilo "Grafito Brasa" (dic-2026): superficies neutras con un brillo lima muy suave arriba, un solo acento (lima)
+   para la acción principal, el progreso y lo seleccionado. Títulos grandes, fotos con oscurecido y barra flotante. */
 :root{
   --bg:#0c0d0f; --card:#15171a; --card2:#1e2024; --card3:#2a2d33; --line:#ffffff0f; --line2:#ffffff1f;
   --txt:#f1f1f2; --soft:#c4c6cb; --mut:#8b8d93; --dim:#70737b;
   --lime:#c8f560; --amber:#e9b44c; --coral:#f0806a; --red:#f26d6d;
-  --rad:20px;
+  --rad:24px;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -34,7 +34,7 @@ body{
 #app{
   width:100%;max-width:430px;height:100dvh;position:relative;
   display:flex;flex-direction:column;overflow:hidden;
-  background:var(--bg);
+  background:radial-gradient(120% 55% at 100% 0%,#1c240f 0%,var(--bg) 60%) var(--bg);
 }
 .screen{flex:1;overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) 18px calc(118px + env(safe-area-inset-bottom));display:none;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
@@ -43,13 +43,16 @@ body{
 
 /* ===== Encabezado ===== */
 .topbar{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 18px}
+#screen-home .topbar{margin-bottom:8px}
+.hero-h{font-size:32px;font-weight:600;letter-spacing:-1.1px;line-height:1.08;margin:0 2px 16px}
+.hero-h em{font-style:normal;color:var(--lime)} .hero-h em.over{color:var(--coral)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.3px}
 .brand svg{width:28px;height:28px}
 .topacts{display:flex;gap:8px;align-items:center}
-.spill{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
-.spill svg{width:15px;height:15px;color:var(--mut)}
+.spill{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:#ffffff0d;color:var(--txt);font:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.spill svg{width:15px;height:15px;color:var(--lime)}
 .spill b{font-weight:600}
-.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#ffffff0d;color:var(--soft);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .iconbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 h1.title{font-size:26px;font-weight:600;letter-spacing:-.6px;margin:2px 2px 18px;line-height:1.15}
 h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);letter-spacing:0;margin-top:6px}
@@ -64,15 +67,35 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .day .dl{font-size:11px;font-weight:500;letter-spacing:.4px}
 .day .dn{font-size:16px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
 .day.logged::after{content:'';position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--lime)}
-.day.sel{background:var(--txt)}
+.day.sel{background:var(--lime)}
 .day.sel .dl,.day.sel .dn{color:var(--bg)}
 .day.sel.logged::after{background:var(--bg)}
 .day.future{opacity:.3;pointer-events:none}
 .daystrip.swipeanim{animation:fadeIn .22s ease}
 
 /* ===== Gauge ===== */
-.gdate{font-size:13px;color:var(--mut);font-weight:500;text-align:center;margin:6px 0 4px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 18px}
+.gdate{font-size:14px;color:var(--mut);font-weight:500}
+.hero{padding:16px}
+.duo{display:grid;grid-template-columns:1.15fr .85fr;gap:8px;align-items:center}
+.duo .ringbox+.ringbox .ringwrap{max-width:132px}
+.duo .ringbox+.ringbox .rb-num{font-size:26px}
+.balin{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.balin .cardhead{display:none}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.trio svg{color:var(--soft);width:18px;height:18px;stroke:var(--soft);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.trio .tv{font-size:19px;font-weight:600;letter-spacing:-.5px;margin-top:3px;font-variant-numeric:tabular-nums}
+.trio .tv.lime{color:var(--lime)} .trio .tv.coral{color:var(--coral)}
+.trio .tl{font-size:11px;color:var(--mut);font-weight:500;margin-top:1px}
+.balin .ballink{display:block;margin:6px auto 0}
+/* último registro de fuerza, con su foto */
+.liftcard{position:relative;min-height:150px;border-radius:var(--rad);overflow:hidden;margin-bottom:12px;background:var(--card);border:1px solid var(--line);display:flex}
+.liftcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.liftcard::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c0d0ff5 0%,#0c0d0fcc 48%,#0c0d0f2e 100%)}
+.liftcard .lcin{position:relative;z-index:1;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;max-width:72%}
+.liftcard .lck{font-size:11px;font-weight:600;color:var(--lime);letter-spacing:.6px;text-transform:uppercase}
+.liftcard .lcn{font-size:22px;font-weight:600;letter-spacing:-.5px;line-height:1.15;margin-top:3px}
+.liftcard .lcs{font-size:12.5px;color:var(--soft);font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.liftcard .lcbtn{margin-top:12px;border:none;background:var(--lime);color:var(--bg);font:inherit;font-size:13px;font-weight:600;border-radius:99px;padding:0 16px;min-height:38px;cursor:pointer}
 .ringbox{display:flex;flex-direction:column;align-items:center;min-width:0}
 .ringwrap{position:relative;width:100%;max-width:168px;aspect-ratio:160/150}
 .ringwrap svg{display:block;width:100%;height:100%}
@@ -89,11 +112,13 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .ringpath{transition:stroke-dasharray .9s cubic-bezier(.22,1,.36,1)}
 
 /* ===== Macros ===== */
-.macros{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:16px 18px;margin-bottom:12px;display:flex;flex-direction:column;gap:14px}
-.macro .mtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.macro .mlab{font-size:14px;font-weight:500}
-.macro .mgoal{font-size:12.5px;color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
-.macro .mgoal b{color:var(--txt);font-weight:600;font-size:14px}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.macro{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;min-width:0}
+.macro .mtop{display:flex;flex-direction:column;gap:3px}
+.macro .mlab{font-size:11.5px;color:var(--mut);font-weight:500}
+.macro .mgoal{font-size:11px;color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.macro .mgoal b{color:var(--txt);font-weight:600;font-size:19px;letter-spacing:-.5px}
+.macro .mgoal b.over{color:var(--coral)}
 .macro .mbar{height:4px;border-radius:99px;background:var(--card2);margin-top:8px;overflow:hidden}
 .macro .mbar i{display:block;height:100%;border-radius:99px}
 
@@ -202,7 +227,7 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-4px -18px 14px;padding:4px 18px}
 .chips::-webkit-scrollbar{display:none}
 .chip2{flex-shrink:0;border:1px solid var(--line2);background:none;color:var(--mut);font:inherit;font-size:12.5px;font-weight:500;padding:7px 13px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.chip2.on{background:var(--txt);color:var(--bg);border-color:var(--txt);font-weight:600}
+.chip2.on{background:var(--lime);color:var(--bg);border-color:var(--lime);font-weight:600}
 .exgrid,.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .excard,.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 12px;text-align:left;color:var(--txt);font:inherit;cursor:pointer;min-width:0;width:100%}
 .excard.on,.mcard.on{border-color:#ffffff4d}
@@ -251,10 +276,12 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .libcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--card2)}
 .libcard .lbn{font-size:12.5px;font-weight:500;padding:9px 10px 0;line-height:1.25}
 .libcard .lbs{font-size:11px;color:var(--mut);font-weight:500;padding:3px 10px 0}
-.lfprev{display:flex;gap:8px;align-items:center;background:var(--card2);border-radius:14px;padding:8px;margin:0 0 12px}
-.lfprev img{width:62px;height:42px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.lfprev b{display:block;font-size:12.5px;font-weight:600}
-.lfprev small{display:block;font-size:11px;color:var(--mut);margin-top:3px;line-height:1.35}
+.lfprev{position:relative;display:block;background:var(--card2);border-radius:20px;overflow:hidden;margin:0 0 12px}
+.lfprev img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%}
+.lfprev img+img{position:absolute;right:10px;top:10px;width:32%;aspect-ratio:3/2;border-radius:10px;border:2px solid var(--bg)}
+.lfprev div{padding:10px 14px 12px}
+.lfprev b{display:block;font-size:13px;font-weight:600}
+.lfprev small{display:block;font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.4}
 .lfmax{font-size:13px;font-weight:500;color:var(--soft);background:var(--card2);border-radius:12px;padding:9px 12px;margin:0 0 12px}
 .lfmax b{color:var(--txt);font-weight:600} .lfmax small{color:var(--mut);font-size:12px}
 .kmax{font-size:12.5px;color:var(--mut);font-weight:500;margin-top:4px} .kmax b{color:var(--txt);font-weight:600}
@@ -290,16 +317,19 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .storemeter i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .storemeter i.hi{background:var(--coral)}
 #nav{
-  position:absolute;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom));
-  background:#0c0d0ff2;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-around;
-  z-index:40;padding:6px 4px env(safe-area-inset-bottom);
+  position:absolute;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));height:64px;border-radius:32px;
+  background:#15171aeb;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line2);display:flex;align-items:center;justify-content:space-around;
+  z-index:40;padding:0 6px;
 }
-#nav button[data-s]{flex:1;min-width:0;border:none;background:none;color:var(--dim);font:inherit;font-size:10.5px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:9px;cursor:pointer;transition:color .2s}
-#nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* solo íconos: el texto queda para lectores de pantalla (font-size:0) */
+#nav button[data-s]{flex:1;min-width:0;height:52px;border:none;background:none;color:var(--mut);font:inherit;font-size:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s}
+#nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#nav button[data-s] svg{width:46px;height:46px;padding:11.5px;border-radius:50%;transition:background .2s}
 #nav button[data-s].on{color:var(--lime)}
+#nav button[data-s].on svg{background:#c8f56024}
 #fab{
-  flex-shrink:0;margin-top:-22px;width:60px;height:60px;border-radius:50%;border:4px solid var(--bg);
+  flex-shrink:0;width:50px;height:50px;border-radius:50%;border:0;
   background:var(--lime);color:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;
   transition:transform .2s ease;
 }
@@ -396,7 +426,7 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 #onboard .sub{color:var(--mut);font-size:13.5px;font-weight:500;margin-bottom:18px;line-height:1.45}
 .seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;gap:2px}
 .seg button{flex:1;border:none;background:none;color:var(--mut);font:inherit;font-size:12px;font-weight:500;padding:9px 2px;border-radius:9px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
-.seg button.on{background:var(--card3);color:var(--txt);font-weight:600}
+.seg button.on{background:var(--lime);color:var(--bg);font-weight:600}
 .field select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--txt);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
 .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b8d93' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;padding-right:38px}
 .obcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:6px}
@@ -452,16 +482,17 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
   <!-- ============ INICIO ============ -->
   <section class="screen on" id="screen-home">
     <header class="topbar">
-      <div class="brand"><svg viewBox="0 0 40 40"><use href="#klogo"/></svg>KalTrack</div>
+      <div class="gdate" id="gdate">Hoy</div>
       <div class="topacts">
         <button class="spill" onclick="goScreen('progress')" aria-label="Racha"><svg viewBox="0 0 24 24"><use href="#iflame"/></svg><b class="hstreak">0</b></button>
         <button class="iconbtn" onclick="goScreen('settings')" aria-label="Ajustes"><svg viewBox="0 0 24 24"><use href="#igear"/></svg></button>
       </div>
     </header>
+    <h1 class="hero-h" id="herotitle">Te quedan <em>0 kcal</em><br>para cerrar el día</h1>
     <div class="stripbar"><button class="striphome" id="striphome" style="display:none" onclick="resetStrip()">Volver a hoy →</button></div>
     <div class="daystrip" id="daystrip"></div>
 
-    <div class="gdate" id="gdate">Hoy</div>
+    <div class="card hero">
     <div class="duo">
       <div class="ringbox">
         <div class="ringwrap">
@@ -497,12 +528,14 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
       </div>
     </div>
 
-    <div class="card balcard" id="balcard">
+    <div class="balin" id="balcard">
       <div class="cardhead"><h3>Balance del día</h3><span class="badge" id="balbadge">—</span></div>
       <div id="balbody"></div>
       <button class="ballink" id="baltoggle" onclick="toggleBal()">Ver desglose ▾</button>
       <div id="baldet" style="display:none"></div>
     </div>
+    </div>
+    <div class="liftcard" id="liftcard" style="display:none"></div>
     <button class="duebanner warn" id="hstorebanner" style="display:none" onclick="goScreen('settings')"><span id="hstoretxt"></span><b>→</b></button>
     <button class="duebanner" id="hduebanner" style="display:none" onclick="goScreen('body')"><span id="hduetxt">Te toca registrar tus medidas de la semana</span><b>→</b></button>
     <div class="macros" id="macros"></div>
@@ -1481,6 +1514,10 @@ function renderHome(){
   animateNum(pill, Math.abs(left));
   pill.classList.toggle('over',left<0);
   pill.parentNode.firstChild.textContent = left<0 ? 'Excedidas ' : 'Restantes ';
+  $('#herotitle').innerHTML = !isToday
+      ? (t.kcal ? `Comiste <em>${fmt(t.kcal)} kcal</em><br>el ${shortDate(k)}` : `Sin comidas<br>el ${shortDate(k)}`)
+    : left<0 ? `Te pasaste <em class="over">${fmt(-left)} kcal</em><br>de tu meta de hoy`
+    : `Te quedan <em>${fmt(left)} kcal</em><br>para cerrar el día`;
   $('#gsub').textContent=`de ${fmt(g.cal)} kcal`;
 
   // ejercicio: quemadas vs meta de ejercicio
@@ -1504,12 +1541,13 @@ function renderHome(){
   $('#macros').innerHTML = MACRO_DEFS.map(m=>{
     const val=t[m.key], goal=g[m.goal]||1;
     return `<div class="macro">
-      <div class="mtop"><span class="mlab">${m.name}</span><span class="mgoal"><b>${Math.round(val)}</b> / ${goal} g</span></div>
-      <div class="mbar"><i style="width:${Math.min(100,val/goal*100)}%;background:${m.color}"></i></div>
+      <div class="mtop"><span class="mlab">${m.name}</span><span class="mgoal"><b${m.key==='f'&&val>goal*1.1?' class="over"':''}>${Math.round(val)}</b> / ${goal} g</span></div>
+      <div class="mbar"><i style="width:${Math.min(100,val/goal*100)}%;background:${m.key==='f'&&val>goal*1.1?COL.coral:m.color}"></i></div>
     </div>`;
   }).join('');
 
   renderBalance(t,k);
+  renderLiftCard();
   renderStoreWarn();
   if(OLD_HOST){ $('#hstorebanner').style.display='flex'; $('#hstoretxt').textContent='KalTrack se mudó: toca para pasar tus datos a la nueva app'; }
   const md=measureDue();
@@ -1548,6 +1586,22 @@ function renderHome(){
     }
     $('#loglist').innerHTML=html;
   }
+}
+// tarjeta con foto del último ejercicio de pesas registrado; "Registrar otra vez" abre su hoja
+function renderLiftCard(){
+  const el=$('#liftcard');
+  const last=DB.lifts.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1))[0];
+  if(!last || !last.sets?.length){ el.style.display='none'; return; }
+  const x=LIB_BY[last.ex], bw=isBW(last.ex);
+  const top=last.sets.reduce((a,b)=>((+b.kg||0)>(+a.kg||0) || ((+b.kg||0)===(+a.kg||0) && (+b.reps||0)>(+a.reps||0))) ? b : a);
+  const what = bw ? `${top.reps||0} reps${+top.kg ? ' + '+r1(+top.kg)+' kg' : ''}` : `${r1(+top.kg||0)} kg × ${top.reps||0}`;
+  const n=daysBetween(last.d, dkey(today()));
+  const ago = n<=0 ? 'hoy' : n===1 ? 'ayer' : n<60 ? `hace ${n} días` : `el ${shortDate(last.d)}`;
+  el.style.display='flex';
+  el.innerHTML=`${x ? `<img src="${exImg(x,0)}" alt="">` : ''}
+    <div class="lcin"><div class="lck">Fuerza · último registro</div><div class="lcn">${esc(last.ex)}</div>
+      <div class="lcs">${what} · ${ago}</div>
+      <button class="lcbtn" data-ex="${esc(last.ex)}" onclick="openLiftSheet(this.dataset.ex)">Registrar otra vez</button></div>`;
 }
 function repeatYesterday(){
   const k=dkey(selDate);
@@ -2206,7 +2260,7 @@ function drawBars(host, vals, labels, opts={}){
   const n=vals.length, goal=opts.goal||0;
   const top=Math.ceil(Math.max(goal, ...vals.map(v=>v||0), 1)*1.08/300)*300;
   const Y=v=> padT+(H-padT-padB)*(1-v/top);
-  const sw=(W-padL-padR)/n, bw=Math.max(3,Math.min(12,sw*0.42));
+  const sw=(W-padL-padR)/n, bw=Math.max(3,Math.min(20,sw*0.5));
   const xs=i=> padL+sw*i+sw/2;
   let svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
   for(let i=0;i<=3;i++){ const v=top*i/3;
@@ -2217,7 +2271,7 @@ function drawBars(host, vals, labels, opts={}){
     if(!v){ svg+=`<rect x="${x}" y="${Y(0)-3}" width="${bw}" height="3" rx="1.5" fill="#ffffff14"/>`; return; }
     const h=Math.max(bw, Y(0)-Y(v)), hl=i===opts.hi;
     svg+=`<rect class="bar" data-i="${i}" x="${x}" y="${Y(0)-h}" width="${bw}" height="${h}" rx="${bw/2}"
-      fill="${hl?COL.amber:COL.lime}" style="transition:opacity .15s"/>`;
+      fill="${hl?COL.amber:COL.lime}" fill-opacity="${hl||i===n-1?1:.55}" style="transition:opacity .15s"/>`;
   });
   const step=Math.max(1,Math.ceil(n/8));
   labels.forEach((l,i)=>{ if((n-1-i)%step) return;
@@ -2393,10 +2447,10 @@ function renderBalance(t,k){
   const d=e.total-t.kcal, deficit=d>=0, good = deficit===((DB.profile.goalType||'bajar')!=='subir');
   badge.textContent = deficit ? `Déficit ${fmt(d)} kcal` : `Superávit ${fmt(-d)} kcal`;
   badge.className = 'badge '+(good ? 'green' : 'warn');
-  $('#balbody').innerHTML=`<div class="balrow">
-      <div><div class="bl">Gastas</div><div class="bv">${fmt(e.total)}</div></div><div class="bop">−</div>
-      <div><div class="bl">Comiste</div><div class="bv">${fmt(t.kcal)}</div></div><div class="bop">=</div>
-      <div><div class="bl">${deficit?'Déficit':'Superávit'}</div><div class="bv ${good?'lime':'coral'}">${fmt(Math.abs(d))}</div></div>
+  $('#balbody').innerHTML=`<div class="trio">
+      <div><svg viewBox="0 0 24 24"><use href="#ifork"/></svg><div class="tv">${fmt(t.kcal)}</div><div class="tl">comiste</div></div>
+      <div><svg viewBox="0 0 24 24"><use href="#iflame"/></svg><div class="tv">${fmt(e.total)}</div><div class="tl">gastas</div></div>
+      <div><svg viewBox="0 0 24 24"><path d="${deficit?'M5 12h14':'M5 12h14M12 5v14'}"/></svg><div class="tv ${good?'lime':'coral'}">${deficit?'−':'+'}${fmt(Math.abs(d))}</div><div class="tl">${deficit?'déficit':'superávit'}</div></div>
     </div>`;
   $('#baltoggle').textContent = balOpen ? 'Ocultar desglose ▴' : 'Ver desglose ▾';
   const row=(n,v)=>`<div class="brow"><span>${n}</span><b>${fmt(v)}</b></div>`;
@@ -2630,7 +2684,7 @@ $('#lf-new').addEventListener('input',()=>updLiftLive());
 function renderLiftPrev(){
   const x=LIB_BY[currentLiftEx()], el=$('#lf-prev');
   if(!x){ el.style.display='none'; return; }
-  el.style.display='flex';
+  el.style.display='block';
   const tip={'Mancuernas':'Escribe el peso de UNA mancuerna.','Barra':'Escribe el total: barra + discos (la olímpica pesa 20 kg).',
     'Máquina':'Escribe el peso que marca la máquina; si es de discos, la suma de los discos que le pones.','Polea':'Escribe el peso que marca la polea.',
     'Peso corporal':'Pon solo el peso extra (0 si es sin peso); se suma tu peso corporal.'}[x.eq]||'';

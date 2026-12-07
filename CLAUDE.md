@@ -67,14 +67,18 @@ Contador de calorías, peso, medidas y pesas. Es la app personal del usuario, in
 - Para un gesto horizontal dentro de algo con scroll usa `touch-action:pan-y` + `setPointerCapture`. Sin eso funciona en escritorio y falla en el iPhone.
 - En SVG no uses `var()` dentro de atributos: va en `style` o en una regla CSS (los anillos de Hoy toman su color de `#garc` y `#barc`). Lo que se dibuja desde JS usa la constante `COL`.
 
-## Diseño: estilo "Grafito" (nov-2026)
-El usuario lo eligió entre tres propuestas para que la app se vea "más pro y elegante". Reglas:
-- **Un solo acento, el lima**, y solo para la acción principal (`.btn`, el botón +), el progreso (anillo de calorías, barras, récord) y lo que salió bien. Ámbar = aviso o mejor día, coral = se pasó o va mal.
-- **Lo seleccionado nunca va en lima:** día y chips en claro (`--txt` con texto oscuro); pestañas y segmentos en gris (`--card3`).
-- Sin brillos (`drop-shadow`, `box-shadow` de color) ni degradados. Líneas finas y pesos de letra 500–600, no 700.
-- **Sin emojis en títulos, botones, etiquetas ni avisos.** Solo quedan los de alimentos y ejercicios del catálogo, que ayudan a reconocerlos. Donde hace falta un ícono va uno de línea como `<symbol>` (`#ifork`, `#irun`, `#iflame`…).
+## Diseño: estilo "Grafito Brasa" (dic-2026)
+En nov-2026 eligió "Grafito" entre tres bocetos. El 6-dic-2026 pidió algo "más innovador" y mandó de referencia una app de gym oscura con acento naranja. Se le hizo el estilo "Brasa", y pidió dejarle **el verde lima original**. Los bocetos (A–J) están en el lienzo de Claude Design https://claude.ai/artifact/8WaNfw2qCRgd3YRKe3W2i8. Reglas:
+- **Un solo acento, el lima**: la acción principal (`.btn`, el +, "Registrar otra vez"), el progreso y **lo seleccionado** (día de la tira, chips `.chip2.on`, segmentos `.seg button.on`, pestaña activa de la barra). Ámbar = aviso o mejor día, coral = se pasó o va mal (grasa >110%, superávit si el objetivo es bajar).
+- Fondo de `#app` con un brillo lima muy suave arriba a la derecha (`radial-gradient` con `#1c240f`). Tarjetas con `--rad:24px` y borde fino.
+- Se permiten degradados solo para oscurecer fotos (`.liftcard::after`) y el fondo. Sin `box-shadow` de color.
+- **Sin emojis en títulos, botones, etiquetas ni avisos.** Solo quedan los de alimentos y ejercicios del catálogo. Los íconos son de línea como `<symbol>` (`#ifork`, `#iflame`…).
 - Los colores viven en `:root` y, para SVG hecho desde JS, en `COL` (mismos valores). No escribas hex sueltos.
-- Los macros de Hoy son tres barras en una tarjeta (antes eran tres anillos).
+- Hoy: arriba la fecha (`#gdate`) y un titular grande (`#herotitle`: "Te quedan X kcal para cerrar el día", "Te pasaste…" en coral, o "Comiste X kcal el 3 dic" en días pasados). Los dos círculos y el balance van en una sola tarjeta `.hero`; el balance es un trío con ícono (comiste, gastas, déficit/superávit) y su desglose. Debajo, `#liftcard`: foto del último ejercicio de pesas con "Registrar otra vez" (`renderLiftCard`, se oculta sin pesas). Los macros son tres tarjetas.
+- La barra de abajo flota como pastilla y solo muestra íconos (el texto queda con `font-size:0` para lectores de pantalla).
+- En la hoja de pesas la foto del ejercicio va grande (2:1) y la segunda foto en miniatura en la esquina.
+- En las barras de Progreso, la última (hoy) va en lima pleno y las demás al 55%.
+- No se usó fuente de Google (Space Grotesk, como en los bocetos) porque la app funciona sin internet; se queda la del sistema.
 
 ## Fuerza
 - El 1RM se estima con Epley. Récord = un 1RM mejor que todos los anteriores.
@@ -124,7 +128,8 @@ El usuario lo eligió entre tres propuestas para que la app se vea "más pro y e
 - Las fechas llevan año cuando no son del año actual.
 
 ## Estado (al 6-dic-2026)
-- Lo último publicado es `d8978af` (22-nov-2026, biblioteca por categorías), en Firebase y GitHub. No queda nada sin publicar ni sin guardar en git.
+- Lo último publicado es `d8978af` (22-nov-2026, biblioteca por categorías), en Firebase y GitHub.
+- **Sin publicar ni guardar en git:** el estilo "Grafito Brasa" (6-dic-2026), probado en el preview con la simulación de 3 años y con un usuario nuevo. Falta que el usuario lo vea y diga "publícalo".
 - Hay una app hermana para sus distribuidores, **Mi Plan**, en `~/mi-plan`. Es independiente: un cambio aquí **no** va allá si el usuario no lo pide.
 
 ## Pendiente
