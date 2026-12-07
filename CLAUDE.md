@@ -4,7 +4,7 @@ Contador de calorías, peso, medidas y pesas. Es la app personal del usuario, in
 
 ## Archivos
 - `index.html`: toda la app (~3,200 líneas, 205 KB). **No lo leas completo.** Busca la sección con `grep -n "/\* =\+ " index.html`. Las secciones son DATOS, GUARDADO COMPACTO, ESTADO, INICIO, COMIDA, EJERCICIO, PESO, GRÁFICAS, PROGRESO, BALANCE DEL DÍA, MEDIDAS, FUERZA, AJUSTES, RESPALDO, ONBOARDING, NUBE y RENDER GLOBAL. Lee solo ese rango. El `<script type="module">` del final solo hace la conexión con Firebase y expone `window.Nube`.
-- `sw.js` (caché `kaltrack-v4`), `manifest.webmanifest`, los íconos y `ex/` (fotos de ejercicios de free-exercise-db, dominio público).
+- `sw.js` (caché `kaltrack-v5`), `manifest.webmanifest`, los íconos y `ex2/` (ilustraciones de ejercicios hechas en Google Flow; `ex/` es la carpeta vieja, sin uso).
 - `firebase.json`, `firestore.rules` y `.firebaserc` (proyecto `kaltrack-app`).
 - `.claude/agents/coach-kaltrack.md`: el subagente coach. Analiza un respaldo con `.claude/coach/analizar.mjs`.
 - `.claude/sim/`: el simulador de 3 años de uso (datos de prueba).
@@ -94,13 +94,15 @@ En nov-2026 eligió "Grafito" entre tres bocetos. El 6-dic-2026 pidió algo "má
 - **No volver a poner una "tendencia" promediada.** Hubo una (promedio de los últimos 6 registros) y confundía: un día flojo la seguía jalando hacia abajo aunque el siguiente cargara más. El usuario quiere ver la línea subir y bajar con lo que levanta.
 - Al registrar, las series salen **vacías**, con lo de la última vez en gris (`liftGhost` como placeholder) y la línea "La vez pasada". Ya no se precargan: si guardaba sin cambiar nada, se registraba lo viejo como si fuera de hoy. Una serie a medias (peso sin reps o reps sin peso) no se guarda y avisa.
 - `liftStatus` da récord, estancado (3+ registros y 14+ días sin récord) o "a X% del récord".
-- `LIB` = [nombre, grupo, equipo, foto, bwf]. Un ejercicio nuevo lleva su foto en `ex/` y en `EX_IMGS` de `sw.js`.
-  - En free-exercise-db la foto 0 no siempre es el inicio: revísalas y voltéalas si hace falta.
-  - Las fotos se guardan 7 días en caché (`max-age=604800`). Para cambiar la foto de un ejercicio usa un archivo con **otro nombre**: si reemplazas el mismo archivo, el teléfono sigue mostrando la vieja.
+- `LIB` = [nombre, grupo, equipo, foto, bwf]. Un ejercicio nuevo lleva su foto en `ex2/` y en `EX_IMGS` de `sw.js`.
+  - **Fotos (dic-2026):** ilustraciones anatómicas 3D hechas en Google Flow (Nano Banana 2.1, 3:2): figura gris sin cara marcada, fondo grafito, y en rojo solo los músculos que trabaja ese ejercicio. Las elegió el usuario a partir de una imagen de ejemplo. La carpeta vieja `ex/` (fotos de free-exercise-db) ya no se usa.
+  - Las fotos se guardan 7 días en caché (`max-age=604800`). Para cambiar la foto de un ejercicio usa un archivo con **otro nombre** (o carpeta nueva, como se hizo con `ex2/`): si reemplazas el mismo archivo, el teléfono sigue mostrando la vieja.
 - **Cómo agregar un ejercicio.** El usuario manda fotos de las máquinas de su gym (Planet Fitness, marca Matrix) o capturas de TikTok y Google.
   1. Revisa si ya existe: `grep -n "'Hombro'" index.html` (o el grupo que sea). Ya pasó que el ejercicio estaba y él no lo había visto.
-  2. Busca la foto en free-exercise-db. La lista está en `https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json` (filtra por `equipment` y `primaryMuscles`) y las fotos en `…/main/exercises/<id>/0.jpg` y `1.jpg`. Míralas antes de elegir.
-  3. Redúcelas a 360×240 con Pillow (JPEG calidad 85) y guárdalas como `ex/<id>-0.jpg` y `-1.jpg`.
+  2. Genera las dos fotos en Flow (proyecto "dic 06 - 23:50", modo agente apagado, 3:2, x2) con este prompt, una vez con la posición de inicio y otra con la final:
+     `Premium 3D anatomical fitness illustration in exercise-guide style, ultra detailed, landscape 3:2. A muscular male anatomy figure with smooth matte light grey skin, bald head and simplified calm face, detailed realistic muscle definition. Exercise: <en inglés>. Position: <pose>. Highlighted working muscles: <músculos>, in vivid red with visible muscle fiber striations and a soft subtle glow; every other muscle in neutral light grey. Equipment rendered realistically in black, dark grey and chrome. Plain deep charcoal graphite background with a very soft radial glow behind the figure, soft studio key light, gentle floor shadow. <Three-quarter front view | Three-quarter rear view | Side view>, full body and the whole equipment visible and centered with margin around, crisp edges, high-end medical illustration quality, correct exercise technique. No text, no labels, no arrows, no logos, no watermarks.`
+     Usa vista trasera si los músculos están atrás (espalda, tríceps, femoral, glúteo, pantorrilla). Revisa que el rojo caiga en los músculos correctos y que inicio y final usen la misma vista.
+  3. Recórtalas a 3:2, redúcelas a 480×320 con Pillow (JPEG calidad 82) y guárdalas como `ex2/<id>-0.jpg` y `-1.jpg`.
   4. Pon la línea en `LIB`, debajo de su pariente, y las dos fotos en `EX_IMGS` de `sw.js`, en orden alfabético.
   5. Usa nombres de 31 caracteres o menos, o no caben en la hoja de registrar.
   6. Prueba con `openExInfo('<nombre>')` en el preview. Si hay pantalla de bienvenida, ocúltala con `#onboard{display:none}`.

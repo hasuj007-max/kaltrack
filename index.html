@@ -89,9 +89,9 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .balin .ballink{display:block;margin:6px auto 0}
 /* último registro de fuerza, con su foto */
 .liftcard{position:relative;min-height:150px;border-radius:var(--rad);overflow:hidden;margin-bottom:12px;background:var(--card);border:1px solid var(--line);display:flex}
-.liftcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.liftcard::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c0d0ff5 0%,#0c0d0fcc 48%,#0c0d0f2e 100%)}
-.liftcard .lcin{position:relative;z-index:1;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;max-width:72%}
+.liftcard img{position:absolute;top:0;right:0;bottom:0;width:58%;height:100%;object-fit:cover;object-position:50% 45%}
+.liftcard::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--card) 0%,var(--card) 42%,#15171a00 70%)}
+.liftcard .lcin{position:relative;z-index:1;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;max-width:62%}
 .liftcard .lck{font-size:11px;font-weight:600;color:var(--lime);letter-spacing:.6px;text-transform:uppercase}
 .liftcard .lcn{font-size:22px;font-weight:600;letter-spacing:-.5px;line-height:1.15;margin-top:3px}
 .liftcard .lcs{font-size:12.5px;color:var(--soft);font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -2614,7 +2614,7 @@ const LIB=[
 ].map(([n,g,eq,img,bwf])=>({n,g,eq,img,bw:!!bwf,bwf:bwf||0}));
 const LIB_BY=Object.fromEntries(LIB.map(x=>[x.n,x]));
 const LGROUPS=['Pecho','Espalda','Hombro','Bíceps','Tríceps','Pierna','Glúteo','Abdomen'];
-const exImg=(x,n)=>`ex/${x.img}-${n}.jpg`;
+const exImg=(x,n)=>`ex2/${x.img}-${n}.jpg`;
 // En ejercicios de peso corporal el campo kg es peso EXTRA. La carga real es la parte de tu peso que mueves
 // (en una lagartija ~64%, en una dominada ~95%) + el extra, y con tu peso DE ESE DÍA: con el de hoy,
 // los registros de cuando pesabas más salían más bajos y el progreso se veía inflado.
