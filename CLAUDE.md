@@ -75,13 +75,14 @@ En nov-2026 eligió "Grafito" entre tres bocetos. El 6-dic-2026 pidió algo "má
 - **Sin emojis en títulos, botones, etiquetas ni avisos.** Solo quedan los de alimentos y ejercicios del catálogo. Los íconos son de línea como `<symbol>` (`#ifork`, `#iflame`…).
 - Los colores viven en `:root` y, para SVG hecho desde JS, en `COL` (mismos valores). No escribas hex sueltos.
 - Hoy: arriba la fecha (`#gdate`) y un titular grande (`#herotitle`: "Te quedan X kcal para cerrar el día", "Te pasaste…" en coral, o "Comiste X kcal el 3 dic" en días pasados). Los dos círculos y el balance van en una sola tarjeta `.hero`; el balance es un trío con ícono (comiste, gastas, déficit/superávit) y su desglose. Debajo, `#liftcard`: foto del último ejercicio de pesas con "Registrar otra vez" (`renderLiftCard`, se oculta sin pesas). Los macros son tres tarjetas.
+- **Tu actividad** (`renderActivity`, dic-2026): dos tarjetas en Hoy, entre la `.hero` y `#liftcard`: "Calorías quemadas" (kcal de ejercicio) y "Kilos levantados" (peso × reps de todas las series de todos los ejercicios). Cada una tiene gráfica de **línea** como la de Fuerza (primero se hizo con barritas y no le gustó) y rangos Semana, 15 días, Mes, 3M, 6M y Año (`kaltrack_actrango`, por tarjeta), que terminan en el día elegido. Solo se dibujan los días con actividad; de 3M para arriba, un punto por semana completa (suma de la semana), porque día por día era un serrucho.
 - La barra de abajo flota como pastilla y solo muestra íconos (el texto queda con `font-size:0` para lectores de pantalla).
 - En la hoja de pesas la foto del ejercicio va grande (2:1) y la segunda foto en miniatura en la esquina.
 - En las barras de Progreso, la última (hoy) va en lima pleno y las demás al 55%.
 - No se usó fuente de Google (Space Grotesk, como en los bocetos) porque la app funciona sin internet; se queda la del sistema.
 
 ## Fuerza
-- El 1RM se estima con Epley. Récord = un 1RM mejor que todos los anteriores.
+- El 1RM se estima con Epley. **Récord = tu mejor serie** (`bestSet`, la de 1RM más alto): un 1RM mejor que todos los anteriores. En dic-2026 se quitó "Tu máximo" (el peso más alto, `maxSet`) porque contradecía al récord: 50×13 → 48×20 era récord (1RM 72 → 80) pero el "máximo" seguía en 50 kg. El usuario eligió dejar solo la mejor serie. Al registrar, si no es récord, dice "Para romperlo: 50 kg × 14" (reps que faltan con el peso de tu mejor serie de hoy).
 - En peso corporal, el campo kg es peso extra. La carga es `bodyOn(fecha) × bwf` + el extra:
 
   | Ejercicio | bwf |
@@ -110,6 +111,7 @@ En nov-2026 eligió "Grafito" entre tres bocetos. El 6-dic-2026 pidió algo "má
   - "Prensa de pierna" usa la foto de la prensa horizontal de placas (`Lying_Machine_Squat`). El usuario la cambió en nov-2026 y se dejó el nombre para no perder su historial: los registros se ligan por nombre.
   - "Remo en máquina" es el remo alto, que jala desde arriba (`Leverage_High_Row`).
   - "Remo sentado en máquina" es el remo de frente con apoyo de pecho (`Leverage_Iso_Row`).
+- **Tus ejercicios** (dic-2026): las tarjetas con 1RM van guardadas por categoría, todas cerradas y una abierta a la vez (`exOpen`), igual que la biblioteca. La categoría dice cuántos están en récord.
 - **Biblioteca** (nov-2026, a pedido del usuario): solo se ven las 8 categorías (`LGROUPS`) con su número de ejercicios. Al tocar una se abren sus fotos, una categoría a la vez (`libOpen`), y la categoría sube a la vista. Se quitaron los filtros de grupo y de equipo: con los 62 ejercicios a la vista la pantalla medía ~14 pantallas.
 
 ## Comportamientos que ya se corrigieron (no los rompas)
@@ -129,10 +131,10 @@ En nov-2026 eligió "Grafito" entre tres bocetos. El 6-dic-2026 pidió algo "má
 - Peso: la línea de tendencia es una regresión local de 21 días (`weightTrend`) y el ritmo es una regresión de 4 semanas (`weightPace`).
 - Las fechas llevan año cuando no son del año actual.
 
-## Estado (al 6-dic-2026)
-- Lo último publicado son las fotos nuevas de ejercicios hechas en Google Flow (`ex2/`, 7-dic-2026, commit d7978be), en Firebase y GitHub. Antes, el rediseño "Grafito Brasa" (6-dic-2026). No queda nada sin publicar ni sin guardar en git.
+## Estado (al 10-dic-2026)
+- Lo último publicado (10-dic-2026), en Firebase y GitHub: las tarjetas "Calorías quemadas" y "Kilos levantados" en Hoy, "Tus ejercicios" guardados por categoría y el récord único por mejor serie. Antes, las fotos de Flow (`ex2/`, 7-dic) y el rediseño "Grafito Brasa" (6-dic). No queda nada sin publicar ni sin guardar en git.
+- El usuario quiere mejorar el diseño en un chat nuevo de Claude Design (lienzo de arriba).
 - Hay una app hermana para sus distribuidores, **Mi Plan**, en `~/mi-plan`. Es independiente: un cambio aquí **no** va allá si el usuario no lo pide.
 
 ## Pendiente
 - Registro de agua.
-- Se le ofreció agrupar también **"Tus ejercicios"** (las tarjetas con su 1RM) por categoría, igual que la biblioteca. Todavía no contesta.

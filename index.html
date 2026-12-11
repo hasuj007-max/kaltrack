@@ -122,6 +122,10 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .macro .mbar{height:4px;border-radius:99px;background:var(--card2);margin-top:8px;overflow:hidden}
 .macro .mbar i{display:block;height:100%;border-radius:99px}
 
+/* ===== Tu actividad (Hoy): quemadas y kilos levantados, con los últimos 7 días ===== */
+.actlab{display:flex;align-items:center;gap:6px}
+.actlab svg{width:15px;height:15px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.actseg button{font-size:12px}
 /* ===== Tarjetas ===== */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:18px;margin-bottom:12px}
 .card h3{font-size:16px;font-weight:600;letter-spacing:-.2px}
@@ -265,12 +269,14 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
 .lchead{display:flex;align-items:center;gap:10px;width:100%;padding:15px 16px;background:none;border:0;color:var(--txt);font:inherit;cursor:pointer;text-align:left;touch-action:manipulation;scroll-margin-top:calc(12px + env(safe-area-inset-top))}
 .lchead:active{background:var(--card2)}
 .lchead .lcn{flex:1;font-size:15px;font-weight:500}
+.lchead .lcr{font-size:11.5px;color:var(--lime);font-weight:600;white-space:nowrap}
 .lchead .lcc{font-size:12.5px;color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
 .lchead svg{width:16px;height:16px;stroke:var(--dim);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .libcat.open .lchead svg{transform:rotate(90deg)}
 .libcat.open .lchead .lcn{font-weight:600}
 .libgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 12px 12px;animation:fadeIn .22s ease}
 .libgrid .libcard{background:var(--card2)}
+.libgrid .excard{background:var(--card2)}
 .libcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 0 11px;overflow:hidden;text-align:left;color:var(--txt);font:inherit;cursor:pointer;min-width:0}
 .libcard:active{opacity:.6}
 .libcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--card2)}
@@ -535,6 +541,32 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
       <div id="baldet" style="display:none"></div>
     </div>
     </div>
+    <div class="card actcard" id="act-burn">
+      <div class="kpihead">
+        <div style="min-width:0">
+          <div class="klab actlab"><svg viewBox="0 0 24 24"><use href="#iflame"/></svg>Calorías quemadas</div>
+          <div class="kval"><span id="act-burn-tot">0</span> <small>kcal <span id="act-burn-per"></span></small></div>
+          <div class="kmax" id="act-burn-avg"></div>
+        </div>
+        <div class="kdelta"><span class="dbadge" id="act-burn-day">0</span><small id="act-burn-daylab">hoy</small></div>
+      </div>
+      <div class="chart" id="act-burn-chart"></div>
+      <div class="seg wseg actseg" data-k="burn"><button data-r="7">Semana</button><button data-r="15">15 días</button><button data-r="30">Mes</button><button data-r="90">3M</button><button data-r="180">6M</button><button data-r="365">Año</button></div>
+      <div class="legend"><span>Calorías de ejercicio de cada día que entrenaste. Toca la gráfica para ver un día.</span></div>
+    </div>
+    <div class="card actcard" id="act-lift">
+      <div class="kpihead">
+        <div style="min-width:0">
+          <div class="klab actlab"><svg viewBox="0 0 24 24"><use href="#idumb"/></svg>Kilos levantados</div>
+          <div class="kval"><span id="act-lift-tot">0</span> <small>kg <span id="act-lift-per"></span></small></div>
+          <div class="kmax" id="act-lift-avg"></div>
+        </div>
+        <div class="kdelta"><span class="dbadge" id="act-lift-day">0</span><small id="act-lift-daylab">hoy</small></div>
+      </div>
+      <div class="chart" id="act-lift-chart"></div>
+      <div class="seg wseg actseg" data-k="lift"><button data-r="7">Semana</button><button data-r="15">15 días</button><button data-r="30">Mes</button><button data-r="90">3M</button><button data-r="180">6M</button><button data-r="365">Año</button></div>
+      <div class="legend"><span>Peso × repeticiones de todas tus series de todos los ejercicios de cada día que entrenaste. Toca la gráfica para ver un día.</span></div>
+    </div>
     <div class="liftcard" id="liftcard" style="display:none"></div>
     <button class="duebanner warn" id="hstorebanner" style="display:none" onclick="goScreen('settings')"><span id="hstoretxt"></span><b>→</b></button>
     <button class="duebanner" id="hduebanner" style="display:none" onclick="goScreen('body')"><span id="hduetxt">Te toca registrar tus medidas de la semana</span><b>→</b></button>
@@ -671,7 +703,7 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
         <li><b>Ejemplo:</b> hoy hiciste press de banca con mancuernas de 20 kg, 3 series de 10 → registras <b>20×10, 20×10, 20×10</b>.</li>
         <li><b>Qué peso escribir:</b> mancuernas → el peso de UNA sola · barra → el total, barra + discos (la olímpica pesa 20 kg) · máquina o polea → lo que marca la máquina.</li>
         <li><b>1RM estimado:</b> el peso máximo que podrías levantar 1 sola vez, calculado de tu mejor serie. Sirve para comparar días aunque cambies peso y repeticiones: 60×10 y 70×5 dan casi lo mismo.</li>
-        <li><b>Récord:</b> cuando tu 1RM de hoy supera tu mejor marca anterior en ese ejercicio.</li>
+        <li><b>Récord:</b> tu mejor serie. Cuenta el peso y las repeticiones juntos: subir el peso o hacer más repeticiones te puede dar récord. Ejemplo: 50 kg × 13 da 1RM 72 kg; 48 kg × 20 da 80 kg, así que es récord aunque usaste menos peso. Al registrar te digo cuántas repeticiones te faltan para romperlo.</li>
         <li><b>Volumen:</b> peso × repeticiones de todas tus series sumadas; es el trabajo total que hiciste.</li>
         <li><b>Para progresar:</b> al registrar ves en gris lo que hiciste la última vez; intenta subir un poco el peso o una repetición.</li>
         <li><b>Peso corporal</b> (dominadas, fondos, lagartijas): escribe solo el peso extra (0 si no cargas nada). La app suma la parte de tu peso que de verdad mueves: en una lagartija ~64%, en una dominada ~95%.</li>
@@ -708,7 +740,7 @@ h1.title small{display:block;font-size:14px;font-weight:400;color:var(--mut);let
       </div>
     </div>
     <h2 class="sect" id="exgridtitle">Tus ejercicios</h2>
-    <div class="exgrid" id="exgrid"></div>
+    <div class="libcats" id="exgrid"></div>
 
     <h2 class="sect">Biblioteca de ejercicios</h2>
     <div class="libcats" id="libcats"></div>
@@ -1547,6 +1579,7 @@ function renderHome(){
   }).join('');
 
   renderBalance(t,k);
+  renderActivity();
   renderLiftCard();
   renderStoreWarn();
   if(OLD_HOST){ $('#hstorebanner').style.display='flex'; $('#hstoretxt').textContent='KalTrack se mudó: toca para pasar tus datos a la nueva app'; }
@@ -1587,13 +1620,68 @@ function renderHome(){
     $('#loglist').innerHTML=html;
   }
 }
+// "Tu actividad": dos tarjetas con línea, como la gráfica de Fuerza (dic-2026). Una con las calorías quemadas
+// en ejercicio y otra con los kilos levantados (peso × reps de todas las series de todos los ejercicios).
+// Solo se dibujan los días con actividad: con los días de descanso en 0 la línea era un serrucho.
+// Rango que termina en el día elegido arriba; cada tarjeta guarda su rango en este teléfono.
+const liftKgOn=k=>DB.lifts.reduce((a,l)=>l.d===k ? a+sessVol(l) : a, 0);
+const ACTKEY='kaltrack_actrango';
+let actRange={burn:30, lift:30};
+try{ Object.assign(actRange, JSON.parse(localStorage.getItem(ACTKEY)||'{}')); }catch(e){}
+document.querySelectorAll('.actseg').forEach(sg=>sg.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  actRange[sg.dataset.k]=+b.dataset.r;
+  try{ localStorage.setItem(ACTKEY, JSON.stringify(actRange)); }catch(e){}
+  renderActivity();
+}));
+const RLAB={7:'esta semana',15:'en 15 días',30:'en el mes',90:'en 3 meses',180:'en 6 meses',365:'en el año'};
+function renderActivity(){
+  const k=dkey(selDate), isToday=k===dkey(today()), end=fromKey(k);
+  // kg por día de una vez (con 3 años de pesas, filtrar DB.lifts por cada día era lento)
+  const liftBy={}; DB.lifts.forEach(l=>{ liftBy[l.d]=(liftBy[l.d]||0)+sessVol(l); });
+  const nLifts=d=>DB.lifts.filter(l=>l.d===d).length;
+  [['burn', d=>dayTotals(d).burn, 'kcal'], ['lift', d=>liftBy[d]||0, 'kg']].forEach(([id, val, unit])=>{
+    const R=actRange[id]||30, keys=[];
+    for(let i=R-1;i>=0;i--){ const d=new Date(end); d.setDate(d.getDate()-i); keys.push(dkey(d)); }
+    const days=keys.map(d=>({d, v:val(d)})).filter(x=>x.v>0), tot=days.reduce((a,x)=>a+x.v,0);
+    // de 3 meses para arriba, un punto por semana (total de la semana): día por día era un serrucho ilegible
+    const weekly=R>=90;
+    let pts=days;
+    if(weekly){
+      pts=[];
+      for(let e=keys.length-1; e>=6; e-=7){            // solo semanas completas: una de 1-2 días caía hasta abajo
+        const wk=keys.slice(e-6, e+1), on=days.filter(x=>wk.includes(x.d));
+        if(on.length) pts.unshift({d:wk[wk.length-1], d0:wk[0], v:on.reduce((a,x)=>a+x.v,0), n:on.length});
+      }
+    }
+    document.querySelectorAll(`.actseg[data-k="${id}"] button`).forEach(b=>b.classList.toggle('on', +b.dataset.r===R));
+    animateNum($(`#act-${id}-tot`), tot);
+    $(`#act-${id}-per`).textContent=RLAB[R]||'';
+    $(`#act-${id}-avg`).innerHTML = !days.length ? '' : weekly
+      ? `${days.length} días entrenando · promedio <b>${fmt(tot/pts.length)} ${unit}</b> por semana`
+      : `${days.length} día${days.length>1?'s':''} entrenando · promedio <b>${fmt(tot/days.length)} ${unit}</b> por día`;
+    const dv=val(k);
+    $(`#act-${id}-day`).textContent=`${fmt(dv)} ${unit}`;
+    $(`#act-${id}-day`).className='dbadge'+(dv>0?' good':'');
+    $(`#act-${id}-daylab`).textContent=isToday ? 'hoy' : shortDate(k);
+    const many=pts.length>40;
+    if(!pts.length) $(`#act-${id}-chart`).innerHTML=`<div class="empty">${id==='burn' ? 'Sin ejercicio registrado en este periodo' : 'Sin pesas registradas en este periodo'}</div>`;
+    else drawChart($(`#act-${id}-chart`), [{data:pts.map(x=>Math.round(x.v)), color:COL.lime, fill:true, dots:many?'last':'all', w:many?1.4:2}],
+      axisDates(pts.map(x=>x.d)),
+      {h:150, straight:true, zeroMin:true, xv:pts.map(x=>fromKey(x.d).getTime()/86400000),
+       tip:i=>weekly ? `<b>${fmt(pts[i].v)} ${unit}</b> esa semana<br><small>${shortDate(pts[i].d0)} al ${shortDate(pts[i].d)} · ${pts[i].n} día${pts[i].n>1?'s':''}</small>`
+         : `<b>${fmt(pts[i].v)} ${unit}</b><br><small>${shortDate(pts[i].d)}${id==='lift' ? ` · ${nLifts(pts[i].d)} ejercicio${nLifts(pts[i].d)>1?'s':''}` : ''}</small>`});
+    $(`#act-${id} .legend span`).textContent = (id==='burn' ? 'Calorías de ejercicio' : 'Peso × repeticiones de todas tus series de todos los ejercicios')
+      + (weekly ? ', sumadas por semana.' : ' de cada día que entrenaste.') + ' Toca la gráfica para ver el detalle.';
+  });
+}
 // tarjeta con foto del último ejercicio de pesas registrado; "Registrar otra vez" abre su hoja
 function renderLiftCard(){
   const el=$('#liftcard');
   const last=DB.lifts.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:(a.id<b.id?1:-1))[0];
   if(!last || !last.sets?.length){ el.style.display='none'; return; }
   const x=LIB_BY[last.ex], bw=isBW(last.ex);
-  const top=last.sets.reduce((a,b)=>((+b.kg||0)>(+a.kg||0) || ((+b.kg||0)===(+a.kg||0) && (+b.reps||0)>(+a.reps||0))) ? b : a);
+  const top=last.sets.reduce((a,b)=>setE1(last.ex,b,last.d)>setE1(last.ex,a,last.d) ? b : a);   // su mejor serie
   const what = bw ? `${top.reps||0} reps${+top.kg ? ' + '+r1(+top.kg)+' kg' : ''}` : `${r1(+top.kg||0)} kg × ${top.reps||0}`;
   const n=daysBetween(last.d, dkey(today()));
   const ago = n<=0 ? 'hoy' : n===1 ? 'ayer' : n<60 ? `hace ${n} días` : `el ${shortDate(last.d)}`;
@@ -2628,11 +2716,13 @@ const e1rm=(kg,reps)=> !(kg>0)||!(reps>0) ? 0 : reps===1 ? kg : kg*(1+reps/30);
 const sessBest=l=>Math.max(0,...l.sets.map(s=>e1rm(setLoad(l.ex,s,l.d),s.reps)));
 const sessVol=l=>l.sets.reduce((a,s)=>a+setLoad(l.ex,s,l.d)*(s.reps||0),0);
 const liftsOf=ex=>DB.lifts.filter(l=>l.ex===ex).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.id<b.id?-1:1));
-// máximo levantado de verdad (no estimado): el peso más alto y, con ese peso, más reps; en peso corporal, kg extra y reps
-const setCmp=(a,b)=>(+a.kg||0)-(+b.kg||0) || (a.reps||0)-(b.reps||0);
-function maxSet(ex, skipId){
+// Un solo récord: tu MEJOR SERIE, la que da el 1RM estimado más alto (peso y reps juntos). Antes había además
+// "Tu máximo" = el peso más alto, y se contradecían: 50×13 → 48×20 era récord (1RM 72 → 80) pero "máximo"
+// seguía en 50 kg. El usuario eligió dejar solo la mejor serie (dic-2026).
+const setE1=(ex,s,d)=>e1rm(setLoad(ex,s,d),s.reps);
+function bestSet(ex, skipId){
   let best=null;
-  liftsOf(ex).forEach(l=>{ if(l.id!==skipId) l.sets.forEach(s=>{ if(!best || setCmp(s,best.s)>0) best={s, d:l.d}; }); });
+  liftsOf(ex).forEach(l=>{ if(l.id!==skipId) l.sets.forEach(s=>{ const v=setE1(ex,s,l.d); if(!best || v>best.v+1e-9) best={s, d:l.d, v}; }); });
   return best;
 }
 const fmtMax=(ex,s)=> isBW(ex) ? (+s.kg ? `+${r1(s.kg)} kg × ${s.reps}` : `${s.reps} reps`) : `${r1(s.kg)} kg × ${s.reps}`;
@@ -2715,20 +2805,25 @@ function updLiftLive(){
   const best=Math.max(...valid.map(s=>e1rm(setLoad(ex,s,d),s.reps))), vol=valid.reduce((a,s)=>a+setLoad(ex,s,d)*s.reps,0);
   const prev=liftsOf(ex).filter(l=>l.id!==editingLift);
   const prevBest=prev.length ? Math.max(...prev.map(sessBest)) : null;
-  const mx=maxSet(ex, editingLift), top=valid.reduce((a,s)=>setCmp(s,a)>0?s:a);
+  const bs=bestSet(ex, editingLift), top=valid.reduce((a,s)=>setE1(ex,s,d)>setE1(ex,a,d)?s:a);
+  // cuántas reps con el peso de tu mejor serie de hoy te darían récord
+  let need='';
+  if(prevBest!=null && best<=prevBest+1e-9){
+    const L=setLoad(ex,top,d), r=L>prevBest ? 1 : Math.floor(30*(prevBest/L-1))+1;
+    if(r>0 && r<=40) need=`<br><small>Para romperlo: ${fmtMax(ex,{kg:top.kg, reps:r})}</small>`;
+  }
   $('#lf-live').innerHTML=`1RM estimado: <b>${r1(best)} kg</b> · Volumen: <b>${fmt(vol)} kg</b>`
     + (isBW(ex) ? `<br><small>Cuenta el ${Math.round(LIB_BY[ex].bwf*100)}% de tu peso (${r1(bodyOn(d)*LIB_BY[ex].bwf)} de ${r1(bodyOn(d))} kg): lo que de verdad cargas en este ejercicio</small>` : '')
-    + (mx && setCmp(top,mx.s)>0 ? `<br><span class="pr">¡Nuevo máximo: ${fmtMax(ex,top)}! Antes: ${fmtMax(ex,mx.s)}</span>` : '')
     + (prevBest==null ? '' : best>prevBest+1e-9
-        ? `<br><span class="pr">¡Nuevo récord! Antes: ${r1(prevBest)} kg</span>`
-        : `<br>Tu récord: ${r1(prevBest)} kg`);
+        ? `<br><span class="pr">¡Nuevo récord! ${fmtMax(ex,top)} (1RM ${r1(best)} kg) le gana a ${bs ? fmtMax(ex,bs.s)+' ' : ''}(1RM ${r1(prevBest)} kg)</span>`
+        : `<br>Tu récord: ${bs ? fmtMax(ex,bs.s)+' · ' : ''}1RM ${r1(prevBest)} kg${need}`);
 }
 // referencia arriba de las series: lo más pesado que has levantado en este ejercicio
 function renderLiftMax(){
-  const ex=currentLiftEx(), mx=ex && maxSet(ex, editingLift), el=$('#lf-max');
+  const ex=currentLiftEx(), mx=ex && bestSet(ex, editingLift), el=$('#lf-max');
   if(!mx){ el.style.display='none'; return; }
   el.style.display='block';
-  el.innerHTML=`Tu máximo: <b>${fmtMax(ex,mx.s)}</b> <small>· ${shortDate(mx.d)}</small>`;
+  el.innerHTML=`Tu récord: <b>${fmtMax(ex,mx.s)}</b> <small>· 1RM ${r1(mx.v)} kg · ${shortDate(mx.d)}</small>`;
 }
 // lo que hizo la última vez (lo mismo que sale en gris en las series)
 function renderLiftLast(){
@@ -2779,10 +2874,10 @@ function renderLibrary(){
 function openExInfo(n){
   const x=LIB_BY[n]; if(!x) return;
   closeSheets(); openSheet('sheet-exinfo');
-  const S=liftsOf(n), best=S.length ? Math.max(...S.map(sessBest)) : null, mx=maxSet(n);
+  const S=liftsOf(n), best=S.length ? Math.max(...S.map(sessBest)) : null, mx=bestSet(n);
   $('#xi-name').textContent=x.n;
   $('#xi-tags').innerHTML=`<span class="badge">${esc(x.g)}</span><span class="badge">${esc(x.eq)}</span>`
-    +(mx?`<span class="badge green">Tu máximo: ${fmtMax(n,mx.s)}</span>`:'')+(best?`<span class="badge green">Tu mejor 1RM: ${r1(best)} kg</span>`:'');
+    +(mx?`<span class="badge green">Tu récord: ${fmtMax(n,mx.s)} · 1RM ${r1(mx.v)} kg</span>`:'');
   $('#xi-imgs').innerHTML=`<figure><img src="${exImg(x,0)}" alt=""><figcaption>Inicio</figcaption></figure><figure><img src="${exImg(x,1)}" alt=""><figcaption>Final</figcaption></figure>`;
   $('#xi-go').onclick=()=>openLiftSheet(n);
 }
@@ -2807,7 +2902,7 @@ function liftStatus(ls, b){
   const pct=Math.round(b[last]/rec*100);
   return `<span class="is">• ${pct>=100 ? 'igualaste tu récord' : `a ${pct}% de tu récord`}</span>`;
 }
-let histOpen=false, histN=20, histFor=null;
+let histOpen=false, histN=20, histFor=null, exOpen=null;
 function toggleLiftHist(){ histOpen=!histOpen; histN=20; renderStrength(); }
 function moreLiftHist(){ histN+=20; renderStrength(); }
 // qué líneas se ven en la gráfica de fuerza (preferencia de este teléfono)
@@ -2854,8 +2949,8 @@ function renderStrength(){
 
   const S=liftsOf(liftSel), bests=S.map(sessBest);
   $('#l1rm').textContent=r1(Math.max(...bests));
-  const mx=maxSet(liftSel);
-  $('#lmax').innerHTML = mx ? `Máximo levantado: <span style="white-space:nowrap"><b>${fmtMax(liftSel,mx.s)}</b> · ${shortDate(mx.d)}</span>` : '';
+  const mx=bestSet(liftSel);
+  $('#lmax').innerHTML = mx ? `Tu récord: <span style="white-space:nowrap"><b>${fmtMax(liftSel,mx.s)}</b> · ${shortDate(mx.d)}</span>` : '';
   const diff = S.length>1 ? r1(bests[bests.length-1]-bests[0]) : null;
   setDelta($('#ldelta'), diff, diff==null?'':Math.abs(diff)+' kg', false);
   $('#ldeltalab').textContent = S.length>1 ? `última vs ${shortDate(S[0].d)}` : 'primer registro';
@@ -2890,14 +2985,31 @@ function renderStrength(){
       <button class="ldel" onclick="event.stopPropagation();delLift('${l.id}')">✕</button></div>`).join('')
     + (histOpen && S.length>histN ? `<button class="ballink" onclick="moreLiftHist()">Ver ${Math.min(20,S.length-histN)} más (quedan ${S.length-histN}) ▾</button>` : '');
 
-  $('#exgrid').innerHTML=used.map(n=>{
-    const ls=liftsOf(n), b=ls.map(sessBest), cnt=b.length, lastD=ls[ls.length-1].d, mx=maxSet(n);
-    return `<button class="excard ${n===liftSel?'on':''}" data-ex="${esc(n)}">
-      <div class="en">${esc(n)}</div>
-      <div class="ev">${r1(Math.max(...b))} <small>kg 1RM</small></div>
-      ${mx?`<div class="em">Máx: ${fmtMax(n,mx.s)}</div>`:''}
-      <div class="es">${cnt} registro${cnt>1?'s':''} · ${shortDate(lastD)}</div>${liftStatus(ls,b)}</button>`;
+  // "Tus ejercicios" guardados por categoría, todas cerradas (dic-2026: las tarjetas ocupaban media pantalla).
+  // Se abre una a la vez, igual que la biblioteca.
+  const grpOf=n=>LIB_BY[n] ? LIB_BY[n].g : 'Mis ejercicios';
+  const groups=[...LGROUPS, 'Mis ejercicios'].filter(g=>used.some(n=>grpOf(n)===g));
+  if(!groups.includes(exOpen)) exOpen=null;
+  $('#exgrid').innerHTML=groups.map(g=>{
+    const list=used.filter(n=>grpOf(n)===g), open=g===exOpen;
+    const recs=list.filter(n=>{ const ls=liftsOf(n); return ls.length>1 && isPR(ls[ls.length-1]); }).length;
+    return `<div class="libcat ${open?'open':''}">
+      <button class="lchead" data-g="${esc(g)}" aria-expanded="${open}"><span class="lcn">${esc(g)}</span>${recs?`<span class="lcr">${recs} en récord</span>`:''}<span class="lcc">${list.length}</span><svg viewBox="0 0 24 24"><use href="#ichev"/></svg></button>
+      ${open ? `<div class="libgrid">${list.map(n=>{
+        const ls=liftsOf(n), b=ls.map(sessBest), cnt=b.length, lastD=ls[ls.length-1].d, bs=bestSet(n);
+        return `<button class="excard ${n===liftSel?'on':''}" data-ex="${esc(n)}">
+          <div class="en">${esc(n)}</div>
+          <div class="ev">${r1(Math.max(...b))} <small>kg 1RM</small></div>
+          ${bs?`<div class="em">Mejor serie: ${fmtMax(n,bs.s)}</div>`:''}
+          <div class="es">${cnt} registro${cnt>1?'s':''} · ${shortDate(lastD)}</div>${liftStatus(ls,b)}</button>`;
+      }).join('')}</div>` : ''}
+    </div>`;
   }).join('');
+  document.querySelectorAll('#exgrid .lchead').forEach(b=>b.addEventListener('click',()=>{
+    exOpen = exOpen===b.dataset.g ? null : b.dataset.g;
+    renderStrength();
+    if(exOpen){ const h=$(`#exgrid .lchead[data-g="${exOpen}"]`); if(h) h.scrollIntoView({block:'start', behavior:'smooth'}); }
+  }));
   document.querySelectorAll('#exgrid .excard').forEach(b=>b.addEventListener('click',()=>{
     liftSel=b.dataset.ex; renderStrength(); $('#screen-strength').scrollTo({top:0,behavior:'smooth'});
   }));
